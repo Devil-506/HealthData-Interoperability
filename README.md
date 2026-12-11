@@ -25,3 +25,19 @@ Automated checks in test_main.py; CI uses Python 3.11. Synthetic experiments are
 ## Next steps
 
 Validate on appropriately licensed real-world data or hardware, document failure modes and verify security and performance. Never commit patient data or secrets.
+
+
+## Interactive dashboard — Synthetic healthcare resource explorer
+
+Generate a synthetic Patient and a linked Observation, inspect resource JSON, verify referential validation and export a resource bundle. Uses an isolated session-local in-memory Store; never accepts real patient identifiers.
+
+```bash
+python -m pip install -r requirements-dashboard.txt
+python -m streamlit run dashboard.py
+```
+
+Open the local URL printed by Streamlit (normally http://127.0.0.1:8501). Light/dark themes are available in Streamlit settings. No credentials or patient data are required. The dashboard uses the same computational functions as the CLI or a documented extension of them.
+
+Run dashboard checks with `python -m unittest dashboard_checks -v`. CI runs both core and dashboard tests. No hosted deployment or clinical validation is claimed.
+
+[![Tests](https://github.com/Devil-506/HealthData-Interoperability/actions/workflows/tests.yml/badge.svg)](https://github.com/Devil-506/HealthData-Interoperability/actions/workflows/tests.yml)
