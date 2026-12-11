@@ -1,1 +1,27 @@
-# HealthData-Interoperability
+# HealthData Interoperability
+
+Local educational REST API for synthetic FHIR-style Patient and Observation resources.
+
+**Status:** Educational engineering prototype using synthetic data only. AI-assisted implementation; review before claiming independent authorship. Not clinically validated or suitable for patient care or safety-critical deployment.
+
+## Quick start
+
+```bash
+python -m venv .venv
+# Activate the environment, then:
+python -m pip install -r requirements.txt
+python main.py
+python -m unittest -v
+```
+
+## Architecture and methods
+
+Local HTTP API → subset validation → in-memory store. Supports POST/GET /Patient and /Observation, GET by ID and collection bundles. FHIR-inspired only, not conformant. No authentication, persistence, terminology validation or consent. Loopback only; do not expose or submit real records. Run directly on your PC; Docker is for isolated execution only. Example: POST /Patient with JSON {"resourceType":"Patient","name":[{"family":"Synthetic"}]} to http://127.0.0.1:8000.
+
+## Validation
+
+Automated checks in test_main.py; CI uses Python 3.11. Synthetic experiments are not evidence of clinical performance.
+
+## Next steps
+
+Validate on appropriately licensed real-world data or hardware, document failure modes and verify security and performance. Never commit patient data or secrets.
