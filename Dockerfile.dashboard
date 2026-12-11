@@ -2,7 +2,7 @@ FROM python:3.11-slim
 WORKDIR /app
 COPY requirements.txt requirements-dashboard.txt ./
 RUN python -m pip install --no-cache-dir -r requirements-dashboard.txt
-COPY main.py dashboard.py ./
+COPY main.py dashboard.py portfolio_ui.py validation.py ./
 COPY .streamlit/ .streamlit/
 RUN useradd --create-home --uid 10001 appuser && chown -R appuser:appuser /app
 USER appuser

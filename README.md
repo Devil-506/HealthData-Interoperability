@@ -57,3 +57,19 @@ docker run --rm -p 127.0.0.1:8501:8501 medtech-dashboard
 ```
 
 Open http://127.0.0.1:8501. A manually triggered container smoke-test workflow is included. No public deployment is implied. See [security notes](SECURITY.md).
+
+
+## V4 — Healthcare resource explorer
+
+Generate synthetic patient → link an observation → inspect resource bundle
+
+```mermaid
+flowchart LR
+    N0["Synthetic Patient"]
+    N1["Observation reference"]
+    N2["Subset validation and store"]
+    N3["Bundle export"]
+    N0 --> N1 --> N2 --> N3
+```
+
+Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/HealthData-Interoperability/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.

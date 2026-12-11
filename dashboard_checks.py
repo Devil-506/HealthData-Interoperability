@@ -7,3 +7,8 @@ class TestDashboard(unittest.TestCase):
         app.button[0].click().run(timeout=120)
         self.assertFalse(app.exception)
         self.assertIn("Results",[h.value for h in app.header])
+    def test_extended_validation(self):
+        app=AppTest.from_file("dashboard.py",default_timeout=120).run()
+        next(b for b in app.button if b.label=="Run extended validation").click().run(timeout=120)
+        self.assertFalse(app.exception)
+        self.assertTrue(app.session_state["validation_report"])
