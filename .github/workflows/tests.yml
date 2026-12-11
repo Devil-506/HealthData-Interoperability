@@ -1,5 +1,5 @@
 name: Tests
-on: [push, pull_request]
+on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
@@ -18,3 +18,13 @@ jobs:
       - run: python -m pip install -r requirements-dashboard.txt
       - run: python -m unittest -v
       - run: python -m unittest dashboard_checks -v
+      - run: |
+          mkdir -p evidence
+          python validation.py > evidence/validation.json
+          python -m json.tool evidence/validation.json
+          python -m pip freeze > evidence/environment.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: engineering-evidence
+          path: evidence/
+          retention-days: 30

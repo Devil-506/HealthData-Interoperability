@@ -1,0 +1,21 @@
+name: Dashboard container smoke test
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f Dockerfile.dashboard -t dashboard-test .
+      - run: |
+          docker run -d --name dashboard-test -p 127.0.0.1:8501:8501 dashboard-test
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8501/_stcore/health; then exit 0; fi
+            sleep 2
+          done
+          docker logs dashboard-test
+          exit 1
+      - if: always()
+        run: docker rm -f dashboard-test || true
