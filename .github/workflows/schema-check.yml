@@ -1,0 +1,22 @@
+name: FHIR R4B structural check
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  schema:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-schema.txt
+      - run: |
+          mkdir -p evidence
+          python schema_check.py > evidence/schema.json
+          python -m json.tool evidence/schema.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fhir-schema-evidence
+          path: evidence/

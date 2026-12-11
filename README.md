@@ -73,3 +73,8 @@ flowchart LR
 ```
 
 Project-specific accent, native light/dark mode, interactive engineering evidence and JSON export. The [Browser demonstration workflow](https://github.com/Devil-506/HealthData-Interoperability/actions/workflows/browser.yml) generates real desktop and mobile screenshots by executing the main demo. Download the application-screenshots artifact from a successful run. Browser smoke checks are not a full usability audit.
+
+
+## V5 — FHIR R4B structural interoperability checks
+
+Uses the third-party fhir.resources R4B Pydantic models to check a generated Patient, Observation and collection Bundle, test required-field rejection and JSON round-trip. Run pip install -r requirements-schema.txt then python schema_check.py. References: https://hl7.org/fhir/R4B/bundle.html and https://pypi.org/project/fhir.resources/. This is structural validation only, not full conformance, terminology or clinical validation.
