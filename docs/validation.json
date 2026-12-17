@@ -1,0 +1,17 @@
+{
+  "transport": "loopback HTTP, ephemeral port",
+  "checks": {
+    "patient_create": true,
+    "observation_create": true,
+    "patient_read": true,
+    "bundle_count": true,
+    "unknown_resource_404": true,
+    "dangling_reference_400": true,
+    "wrong_content_type_415": true,
+    "oversize_413": true,
+    "nonfinite_json_400": true,
+    "invalid_json_400": true
+  },
+  "all_passed": true,
+  "warning": "FHIR-inspired subset only. No auth, persistence or terminology conformance. No real patient records."
+}
