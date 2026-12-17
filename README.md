@@ -38,6 +38,10 @@ flowchart LR
 
 Local HTTP API → subset validation → in-memory store. Supports POST/GET /Patient and /Observation, GET by ID and collection bundles. FHIR-inspired only, not conformant. No authentication, persistence, terminology validation or consent. Loopback only; do not expose or submit real records. Run directly on your PC; Docker is for isolated execution only. Example: POST /Patient with JSON {"resourceType":"Patient","name":[{"family":"Synthetic"}]} to http://127.0.0.1:8000.
 
+## Compare your run with the published results
+
+Open **Engineering evidence** to inspect the saved measurements. Select **Run extended validation** to calculate a fresh set under the same conditions. The table shows both runs and their signed differences. Select **Export measurements CSV** to save the comparison. Checks use 1 for pass and 0 for failure.
+
 ## Reproduce the validation
 
 Hardened the local API with a bounded in-memory store, defensive copies, JSON content-type validation, body-size limits and non-finite JSON rejection. Exercise real loopback HTTP requests for creation, retrieval, resource linkage and invalid requests. Not full FHIR conformance or production security.
