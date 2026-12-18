@@ -26,6 +26,8 @@ class Store:
     def create(self,r):
         kind=validate(r)
         record=copy.deepcopy(r)
+        # Validate the entire object before committing; 1e309 parses as infinity.
+        json.dumps(record,allow_nan=False)
         with self.lock:
             if len(self.items)>=self.max_records:raise ValueError('Demo store is full')
             if kind=='Observation' and record['subject']['reference'] not in self.items:raise ValueError('Unknown patient')
@@ -41,6 +43,19 @@ class Store:
 store=Store()
 def reject_constant(value):
     raise ValueError('Non-finite JSON number')
+
+def finite_float(value):
+    import math
+    number=float(value)
+    if not math.isfinite(number):raise ValueError('Non-finite JSON number')
+    return number
+
+def unique_object(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:raise ValueError('Duplicate JSON field')
+        result[key]=value
+    return result
 
 class Handler(BaseHTTPRequestHandler):
     timeout=5
@@ -69,7 +84,7 @@ class Handler(BaseHTTPRequestHandler):
             if n<=0:raise ValueError('Invalid body size')
             raw=self.rfile.read(n)
             if len(raw)!=n:raise ValueError('Incomplete body')
-            r=json.loads(raw,parse_constant=reject_constant)
+            r=json.loads(raw,parse_constant=reject_constant,parse_float=finite_float,object_pairs_hook=unique_object)
             kind=validate(r)
             if self.path!='/'+kind:raise ValueError('Resource type and route differ')
             self.respond(201,store.create(r))
